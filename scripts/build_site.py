@@ -23,9 +23,9 @@ DEFAULT_MAP = os.path.join(SKILL, 'assets', 'map_china_chalk.jpg')
 TEMPLATE = os.path.join(SKILL, 'templates', 'index.html')
 
 # ---------------------------------------------------------------- geo
-# 用 24 个锚点对“黑板手绘中国地图”(1024×768) 拟合的二次多项式： (lon,lat) -> (x%,y%)
-CX = [78.376505, -2.757585, 1.908829, 0.022761, -0.014549, -0.009869]
-CY = [279.010112, -2.949159, -1.846527, 0.014572, -0.006833, 0.001452]
+# 用 24 个锚点对“黑板手绘中国地图”(裁剪后 754×658) 拟合的二次多项式： (lon,lat) -> (x%,y%)
+CX = [89.996739, -3.745049, 2.592362, 0.030911, -0.019759, -0.013403]
+CY = [316.534599, -3.44218, -2.155217, 0.017008, -0.007975, 0.001694]
 
 def geo_xy(lat, lon):
     f = [1, lon, lat, lon*lon, lon*lat, lat*lat]
@@ -157,8 +157,8 @@ def build(manifest_path, out_dir):
     else:
         mpath = DEFAULT_MAP; custom_map = False
     bg = Image.open(mpath).convert('RGB')
-    if bg.width > 1024:
-        bg = bg.resize((1024, round(bg.height*1024/bg.width)), Image.LANCZOS)
+    if bg.width > 1600:
+        bg = bg.resize((1600, round(bg.height*1600/bg.width)), Image.LANCZOS)
     bg.save(os.path.join(img_dir, 'map.jpg'), quality=88, optimize=True)
 
     # 城市坐标

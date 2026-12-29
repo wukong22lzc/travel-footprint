@@ -14,7 +14,6 @@ places:
 - name: 成都
   images:
   - ~/Pictures/travel2026/0131DF76-7E1A-4559-BCC5-EFD26E9BA5F5_1_105_c.jpeg
-  - ~/Pictures/travel2026/265D11C3-F08B-4C16-A9BB-BC66964FD866_1_105_c.jpeg
   - ~/Pictures/travel2026/4FF67694-931F-49A3-89E2-A13D4B9EC4C2_1_105_c.jpeg
   - ~/Pictures/travel2026/9FC4BA37-781A-4E81-B3D6-6C52DF8E8BBA_1_105_c.jpeg
   - ~/Pictures/travel2026/D05E9FD2-BEFA-40F5-B573-5DD2D1981A3C_1_102_o.jpeg
@@ -58,12 +57,22 @@ places:
   - ~/Pictures/travel2026/88DBBF9B-421D-4441-8D40-A47658401448_1_105_c.jpeg
   - ~/Pictures/travel2026/AB099751-559F-467F-ADCC-D77E1B604F02_1_102_o.jpeg
   - ~/Pictures/travel2026/B9D9ECEB-39AB-4BC4-BEC6-D68D476880CB_1_105_c.jpeg
+  xy:
+  - 66.6
+  - 73.6
 - name: 深圳
   images:
   - ~/Pictures/travel2026/97492DE9-85B8-49EC-99AA-DB4046A6CFA7_1_102_o.jpeg
   - ~/Pictures/travel2026/A2CFC5F5-864E-4723-818D-DE27A7AD1CEE_1_105_c.jpeg
   - ~/Pictures/travel2026/D64135B4-96F5-41F8-8628-88E0CB5BF653_1_105_c.jpeg
   visits: 2
+  xy:
+  - 65.5
+  - 77.5
 - name: 汕头
   images:
+  - ~/Pictures/travel2026/265D11C3-F08B-4C16-A9BB-BC66964FD866_1_105_c.jpeg
   - ~/Pictures/travel2026/4BD20F9E-C6D8-4601-B8C0-37796446BB30_1_105_c.jpeg
+  xy:
+  - 73.2
+  - 75.0
