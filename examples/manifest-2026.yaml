@@ -1,0 +1,69 @@
+title: Edward's 2026
+kicker: 2026 · CITY FOOTPRINT
+subtitle: 点一点地图上的城市，翻翻我在那里留下的画面。
+home: 宜昌
+focus:
+- 成都
+- 上海
+places:
+- name: 宜昌
+  images:
+  - ~/Pictures/travel2026/35A508E7-16D9-4AB3-9F39-DE155C8DE6BF_1_105_c.jpeg
+  - ~/Pictures/travel2026/9C249231-6511-4B6A-8ADC-8C14286234EB_4_5005_c.jpeg
+  - ~/Pictures/travel2026/ABE54355-4745-48C0-BE92-AD031320CB8D_1_105_c.jpeg
+- name: 成都
+  images:
+  - ~/Pictures/travel2026/0131DF76-7E1A-4559-BCC5-EFD26E9BA5F5_1_105_c.jpeg
+  - ~/Pictures/travel2026/265D11C3-F08B-4C16-A9BB-BC66964FD866_1_105_c.jpeg
+  - ~/Pictures/travel2026/4FF67694-931F-49A3-89E2-A13D4B9EC4C2_1_105_c.jpeg
+  - ~/Pictures/travel2026/9FC4BA37-781A-4E81-B3D6-6C52DF8E8BBA_1_105_c.jpeg
+  - ~/Pictures/travel2026/D05E9FD2-BEFA-40F5-B573-5DD2D1981A3C_1_102_o.jpeg
+  visits: 4
+  poi: 西南交通大学
+- name: 重庆
+  images:
+  - ~/Pictures/travel2026/CA6DA076-0A33-4403-BA34-182560DAE7CB_1_105_c.jpeg
+  - ~/Pictures/travel2026/EC414456-A314-4DCE-8C0D-D293798C61EA_1_105_c.jpeg
+- name: 武汉
+  images:
+  - ~/Pictures/travel2026/2C20E832-ED3D-45D5-B325-A12846B9F506_4_5005_c.jpeg
+  - ~/Pictures/travel2026/2DFEA047-944A-44C3-B8F7-8C674299B50C_1_105_c.jpeg
+  visits: 2
+- name: 上海
+  images:
+  - ~/Pictures/travel2026/4FD7A913-4128-4ADD-B931-89D970D850DC_1_105_c.jpeg
+  - ~/Pictures/travel2026/58EC9BC9-549F-482E-83EE-A39DDEADB35C_1_105_c.jpeg
+  - ~/Pictures/travel2026/5E2C3C9E-4DF5-4C2B-9C64-C021527D1CB9_1_105_c.jpeg
+  - ~/Pictures/travel2026/78516FFB-9019-4A9B-AF5D-7D369C8E55E9_1_105_c.jpeg
+  - ~/Pictures/travel2026/7E21007F-5545-42DA-9107-BB032BCE3D21_4_5005_c.jpeg
+  - ~/Pictures/travel2026/84B52D15-0656-46E2-8901-46DF11F437AA_4_5005_c.jpeg
+  visits: 3
+  poi: 上海大学
+- name: 杭州
+  images:
+  - ~/Pictures/travel2026/9EBC60BA-755C-41EB-B78B-9F0BAEA014DA_1_105_c.jpeg
+  - ~/Pictures/travel2026/C1172E62-1032-4812-AEDB-458CAA23F610_1_105_c.jpeg
+  poi: 西湖
+- name: 桂林
+  images:
+  - ~/Pictures/travel2026/BEDD1CD4-1892-4BE8-A190-2E3824C041A2_1_105_c.jpeg
+- name: 北海
+  images:
+  - ~/Pictures/travel2026/5876C3B4-3075-4489-9464-25FEA897CCEA_1_105_c.jpeg
+  - ~/Pictures/travel2026/7118F305-317C-4B74-A47F-0C24ADAF08A3_1_105_c.jpeg
+  - ~/Pictures/travel2026/DB068E48-A923-4289-A333-51177E3580F2_1_105_c.jpeg
+- name: 惠州
+  images:
+  - ~/Pictures/travel2026/763B45B7-0832-49A2-B86A-92624CA7026A_1_105_c.jpeg
+  - ~/Pictures/travel2026/88DBBF9B-421D-4441-8D40-A47658401448_1_105_c.jpeg
+  - ~/Pictures/travel2026/AB099751-559F-467F-ADCC-D77E1B604F02_1_102_o.jpeg
+  - ~/Pictures/travel2026/B9D9ECEB-39AB-4BC4-BEC6-D68D476880CB_1_105_c.jpeg
+- name: 深圳
+  images:
+  - ~/Pictures/travel2026/97492DE9-85B8-49EC-99AA-DB4046A6CFA7_1_102_o.jpeg
+  - ~/Pictures/travel2026/A2CFC5F5-864E-4723-818D-DE27A7AD1CEE_1_105_c.jpeg
+  - ~/Pictures/travel2026/D64135B4-96F5-41F8-8628-88E0CB5BF653_1_105_c.jpeg
+  visits: 2
+- name: 汕头
+  images:
+  - ~/Pictures/travel2026/4BD20F9E-C6D8-4601-B8C0-37796446BB30_1_105_c.jpeg

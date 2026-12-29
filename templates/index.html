@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · 旅行足迹</title>
+<style>
+:root{
+  --bg:#05070d; --ink:#f3efe4; --chalk:#e9e4d6; --dim:#9a9484;
+  --hot:#5aa6ff; --hot2:#a5d3ff; --line:rgba(90,166,255,.55);
+  --hand:'Chalkboard SE','Comic Sans MS','Yuanti SC','YouYuan','PingFang SC','Microsoft YaHei',sans-serif;
+  --cn:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#05070d;color:var(--ink);-webkit-font-smoothing:antialiased;}
+body{
+  font-family:var(--cn);
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 700px at 50% 38%, #0f1a2e 0%, #0a0f1b 55%, #05070d 100%);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:34px 24px 28px;}
+
+/* header */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.kicker{font-family:var(--hand);letter-spacing:.32em;font-size:12px;color:var(--dim);margin-bottom:10px;}
+h1{font-family:var(--hand);font-weight:700;font-size:clamp(30px,5vw,56px);line-height:1.02;letter-spacing:.02em;
+   text-shadow:0 0 22px rgba(255,255,255,.08);}
+h1 em{font-style:normal;color:var(--hot);}
+.sub{margin-top:12px;color:#b9b3a3;font-size:14px;letter-spacing:.04em;line-height:1.7;max-width:520px;}
+.sub b{color:var(--hot2);font-weight:600;}
+.counts{display:flex;gap:26px;text-align:right;padding-bottom:4px;}
+.counts div b{display:block;font-family:var(--hand);font-size:30px;color:var(--ink);line-height:1;}
+.counts div span{font-size:11px;color:var(--dim);letter-spacing:.18em;}
+
+/* map */
+.stage{position:relative;margin-top:10px;}
+.mapbox{position:relative;width:100%;aspect-ratio:1024/768;user-select:none;--k:1;}
+.mapbg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;opacity:.98;pointer-events:none;filter:contrast(1.06);}
+svg.rays{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
+.ray{fill:none;stroke:#5aa6ff;stroke-width:2px;stroke-linecap:round;opacity:.5;
+  stroke-dasharray:7 6;filter:drop-shadow(0 0 4px rgba(90,166,255,.6));transition:opacity .25s,stroke .25s,stroke-width .25s;}
+.ray.on{opacity:1;stroke:#8fd0ff;stroke-width:3px;}
+.ray.dim{opacity:.1;}
+.mk{position:absolute;width:0;height:0;display:block;cursor:pointer;background:none;border:0;color:inherit;padding:0;margin:0;overflow:visible;z-index:3;}
+.mk::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;}
+.dot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#5aa6ff;
+  box-shadow:0 0 0 3px rgba(90,166,255,.2),0 0 14px rgba(90,166,255,.85);transition:transform .2s,background .2s,width .2s,height .2s;}
+.mk.fs-big .dot{width:12px;height:12px;}
+.mk.fs-home .dot{width:14px;height:14px;background:#6fb2ff;box-shadow:0 0 0 4px rgba(120,185,255,.22),0 0 24px rgba(130,190,255,.95);}
+.mk.fs-home .dot::after{content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;border:1px solid rgba(150,205,255,.65);animation:pulse 2.4s infinite ease-out;}
+@keyframes pulse{0%{transform:translate(-50%,-50%) scale(.9);opacity:.9}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font-size:calc(var(--fs,15px) * var(--k));
+  transform:translate(var(--lx,1.2em),var(--ly,-0.7em));pointer-events:none;line-height:1.05;}
+.lab.al-r{transform:translate(calc(var(--lx,1.2em) - 100%),var(--ly,-0.7em));text-align:right;}
+.lab.al-c{transform:translate(calc(var(--lx,1.2em) - 50%),var(--ly,-0.7em));text-align:center;}
+.lab .cn{display:block;font-family:var(--hand);font-weight:700;font-size:1em;color:#fbf7ea;letter-spacing:.04em;
+  text-shadow:0 0 6px #000,0 0 14px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.8);transition:color .2s;}
+.lab .en{display:block;font-family:var(--hand);font-size:.46em;letter-spacing:.22em;color:#9d9686;margin-top:.2em;
+  text-shadow:0 0 8px #000,0 0 14px #000;}
+.lab .vis{display:block;font-family:var(--hand);font-size:.5em;color:#a5d3ff;margin-top:.22em;letter-spacing:.05em;
+  text-shadow:0 0 8px #000,0 0 14px #000;}
+.lab .poi{display:block;font-family:var(--hand);font-size:.56em;color:#8fd0ff;margin-top:.25em;letter-spacing:.05em;
+  text-shadow:0 0 8px #000,0 0 14px #000;}
+.mk:hover .dot,.mk:focus-visible .dot{transform:translate(-50%,-50%) scale(1.6);background:#fff;}
+.mk:hover .lab .cn,.mk:focus-visible .lab .cn{color:#fff3cf;}
+.mk:focus-visible{outline:none;}
+.mk.on .dot{background:#fff;transform:translate(-50%,-50%) scale(1.6);}
+.mk.on .lab .cn{color:#ffd9a0;}
+.hint{position:absolute;left:1.5%;bottom:-1%;font-family:var(--hand);font-size:12px;color:#8f897a;letter-spacing:.08em;}
+.hint b{color:var(--hot2);font-weight:600;}
+
+/* city chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;}
+.chip{font-family:var(--hand);font-size:14px;letter-spacing:.06em;color:#d9d3c2;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;cursor:pointer;transition:.2s;}
+.chip small{color:#8f897a;margin-left:6px;font-size:11px;}
+.chip:hover{border-color:var(--hot);color:#fff;background:rgba(90,166,255,.12);}
+.chip.on{border-color:var(--hot);color:#fff;background:rgba(90,166,255,.2);}
+footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#6f6a5e;font-size:11px;letter-spacing:.12em;font-family:var(--hand);}
+
+/* drawer */
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(520px,100vw);z-index:40;
+  background:linear-gradient(180deg,#0e1626,#080b14);border-left:1px solid rgba(255,255,255,.08);
+  box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;}
+.drawer.open{transform:none;}
+.dhead{padding:22px 22px 14px;border-bottom:1px solid rgba(255,255,255,.07);position:relative;}
+.dhead .dk{font-family:var(--hand);font-size:11px;letter-spacing:.3em;color:#8f897a;}
+.dhead h2{font-family:var(--hand);font-size:40px;line-height:1.05;margin-top:6px;color:#fff4e2;}
+.dhead .dsub{color:#a9a392;font-size:12.5px;margin-top:8px;letter-spacing:.06em;}
+.dhead .dsub b{color:var(--hot2);font-weight:600;}
+.close{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.04);color:#ddd;font-size:18px;cursor:pointer;line-height:1;}
+.close:hover{border-color:var(--hot);color:#fff;}
+.chips.poi{margin:0;padding:12px 22px 0;}
+.dbody{overflow-y:auto;padding:16px 22px 30px;}
+.grid{columns:2;column-gap:10px;}
+.card{break-inside:avoid;margin:0 0 10px;border-radius:10px;overflow:hidden;background:#0d1220;cursor:zoom-in;position:relative;
+  box-shadow:0 6px 22px rgba(0,0,0,.35);}
+.card img{display:block;width:100%;height:auto;transition:transform .5s;}
+.card:hover img{transform:scale(1.04);}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;font-family:var(--hand);font-size:11.5px;letter-spacing:.06em;
+  color:#f1ece0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));text-shadow:0 1px 4px #000;}
+.empty{padding:40px 0;color:#8f897a;font-family:var(--hand);}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(5,5,6,.975);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;flex-direction:column;padding-bottom:44px;}
+.lb.open{display:flex;}
+.lb img{max-width:92vw;max-height:78dvh;border-radius:8px;box-shadow:0 20px 70px rgba(0,0,0,.7);}
+.lb .bar{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:18px;align-items:center;
+  font-family:var(--hand);color:#f0ead9;font-size:16px;letter-spacing:.08em;text-shadow:0 1px 6px #000;}
+.lb .bar small{color:#b3ac99;font-size:13px;}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer;transition:.2s;}
+.nav:hover{border-color:var(--hot);background:rgba(90,166,255,.18);}
+.prev{left:18px}.next{right:18px}
+.lbclose{position:absolute;right:20px;top:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;transition:.2s;}
+.nav:hover,.lbclose:hover{border-color:var(--hot);background:rgba(90,166,255,.22);}
+.close:hover{border-color:var(--hot);color:#fff;}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:35;}
+.scrim.show{opacity:1;pointer-events:auto;}
+
+@media(max-width:1080px){.mapbox{--k:.86}}
+@media(max-width:760px){
+  .wrap{padding:24px 16px 22px;}
+  h1{font-size:34px;}
+  .counts{gap:18px;}
+  .counts div b{font-size:22px;}
+  .mapbox{--k:.56;}
+  .lab .en{display:none;}
+  .lab .poi{font-size:.5em;}
+  .lab .vis{font-size:.46em;}
+  .mapbg{object-fit:contain;}
+  .drawer{width:100vw;height:86dvh;top:auto;bottom:0;border-left:0;border-top:1px solid rgba(255,255,255,.1);
+    border-radius:18px 18px 0 0;transform:translateY(105%);}
+  .drawer.open{transform:none;}
+  .grid{columns:2;}
+  .chips{flex-wrap:wrap;gap:6px 8px;}
+  .chip{font-size:13px;padding:5px 12px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">__KICKER__</div>
+      <h1 id="h1">__TITLE__</h1>
+      <p class="sub">__SUBTITLE__</p>
+    </div>
+    <div class="counts" id="counts"></div>
+  </header>
+
+  <div class="stage">
+    <div class="mapbox" id="mapbox">
+      <img class="mapbg" src="img/map.jpg" alt="手绘中国地图">
+      <svg class="rays" id="rays" viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="hint">✎ 点一点地图上的 <b>城市</b>，翻翻那里的照片</div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <footer>
+    <span id="footline"></span>
+    <span id="footright"></span>
+  </footer>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead">
+    <div class="dk" id="d-en">CITY</div>
+    <h2 id="d-name">城市</h2>
+    <div class="dsub" id="d-sub"></div>
+    <button class="close" id="d-close" aria-label="关闭">✕</button>
+  </div>
+  <div class="dbody"><div class="grid" id="d-grid"></div></div>
+</aside>
+
+<div class="lb" id="lb">
+  <button class="lbclose" id="lb-close" aria-label="关闭">✕</button>
+  <button class="nav prev" id="lb-prev" aria-label="上一张">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="nav next" id="lb-next" aria-label="下一张">›</button>
+  <div class="bar"><span id="lb-cap"></span><small id="lb-idx"></small></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var byCity={};
+  PHOTOS.forEach(function(p){ (byCity[p.city]=byCity[p.city]||[]).push(p); });
+  Object.keys(byCity).forEach(function(c){ byCity[c].sort(function(a,b){return a.date<b.date?-1:1;}); });
+
+  var Y=768/100; // percent-y -> px in 1024x768 space
+  var mapbox=document.getElementById('mapbox'), rays=document.getElementById('rays');
+
+  function vb(c){ return {x:c.x*1024/100, y:c.y*768/100}; }
+  var home=CITIES.filter(function(c){return c.home;})[0]||CITIES[0];
+  var hv=vb(home);
+
+  // build rays
+  CITIES.forEach(function(c){
+    if(c===home) return;
+    var t=vb(c);
+    var dx=t.x-hv.x, dy=t.y-hv.y, len=Math.hypot(dx,dy);
+    // bow the line upward/sideways a little
+    var mx=(hv.x+t.x)/2, my=(hv.y+t.y)/2;
+    var nx=-dy/len, ny=dx/len;
+    var bow=Math.min(70,len*0.22);
+    if(ny>0){nx=-nx;ny=-ny;}
+    var cx=mx+nx*bow, cy=my+ny*bow;
+    var p=document.createElementNS(NS,'path');
+    p.setAttribute('class','ray'); p.setAttribute('id','ray-'+c.id);
+    p.setAttribute('d','M'+hv.x.toFixed(1)+' '+hv.y.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+t.x.toFixed(1)+' '+t.y.toFixed(1));
+    p.style.vectorEffect='non-scaling-stroke';
+    rays.appendChild(p);
+    c._ray=p;
+  });
+
+  // markers
+  CITIES.forEach(function(c){
+    var big=c===home||c.big;
+    var b=document.createElement('button');
+    b.className='mk '+(big?('fs-'+(c===home?'home':'big')):'');
+    b.style.left=c.x+'%'; b.style.top=c.y+'%';
+    b.setAttribute('aria-label',c.name+' 的照片');
+    b.dataset.city=c.id;
+    var fs=c===home?30:(c.big?26:16);
+    var html='<span class="dot"></span><span class="lab" style="--fs:'+fs+'px">';
+    html+='<span class="cn">'+c.name+'</span>';
+    if(c.visits) html+='<span class="vis">抵达 '+c.visits+' 次</span>';
+    if(c.poi) html+='<span class="poi">'+c.poi+'</span>';
+    html+='<span class="en">'+c.en+'</span></span>';
+    b.innerHTML=html;
+    mapbox.appendChild(b);
+    c._mk=b;
+    b.addEventListener('mouseenter',function(){ highlight(c.id); });
+    b.addEventListener('mouseleave',function(){ highlight(null); });
+    b.addEventListener('click',function(){ openCity(c.id); });
+  });
+
+  // ---- automatic label placement (keeps labels clear of each other at any size) ----
+  function layoutLabels(){
+    var W=mapbox.clientWidth, H=mapbox.clientHeight;
+    if(!W||!H) return;
+    var items=CITIES.map(function(c){
+      var mk=c._mk, lab=mk.querySelector('.lab');
+      lab.style.transform='none';
+      return {c:c, lab:lab, w:lab.offsetWidth, h:lab.offsetHeight,
+              px:c.x/100*W, py:c.y/100*H,
+              r:(c===home?7:(c.big?6:4.5)), pri:(c===home?0:(c.big?1:2))};
+    });
+    items.sort(function(a,b){ return a.pri-b.pri || (a.px-b.px); });
+    var dots=CITIES.map(function(c){ return {x:c.x/100*W, y:c.y/100*H, r:(c===home?9:(c.big?8:6))}; });
+    var placed=[];
+    items.forEach(function(it){
+      var w=it.w, h=it.h, r=it.r;
+      var cand=[];
+      [7,24].forEach(function(g,gi){
+        // E, W, N, S
+        cand.push(['l', r+g, -h/2, gi]);
+        cand.push(['r', -r-g-w, -h/2, gi]);
+        cand.push(['c', -w/2, -r-g-h, gi]);
+        cand.push(['c', -w/2, r+g, gi]);
+        // diagonals
+        var d=r*0.75+g*0.7;
+        cand.push(['l', d, -d-h, gi]);
+        cand.push(['r', -d-w, -d-h, gi]);
+        cand.push(['l', d, d, gi]);
+        cand.push(['r', -d-w, d, gi]);
+      });
+      var best=null;
+      cand.forEach(function(cd,ci){
+        var dx=cd[1], dy=cd[2], x=it.px+dx, y=it.py+dy;
+        var score=cd[3]*14 + ci*1.2;
+        if(x<4) score+=(4-x)*30; if(y<2) score+=(2-y)*30;
+        if(x+w>W-4) score+=(x+w-(W-4))*30; if(y+h>H-2) score+=(y+h-(H-2))*30;
+        placed.forEach(function(p){
+          var ox=Math.min(x+w,p.x+p.w)-Math.max(x,p.x);
+          var oy=Math.min(y+h,p.y+p.h)-Math.max(y,p.y);
+          if(ox>0&&oy>0) score+=ox*oy*60;
+        });
+        dots.forEach(function(o){
+          if(o.x===it.px&&o.y===it.py) return;
+          var nx=Math.max(x,Math.min(o.x,x+w)), ny=Math.max(y,Math.min(o.y,y+h));
+          var dd=Math.hypot(o.x-nx,o.y-ny);
+          if(dd<o.r) score+=(o.r-dd)*(o.r-dd)*90;
+        });
+        if(!best||score<best.score) best={score:score,dx:dx,dy:dy,al:cd[0]};
+      });
+      it.lab.style.transform='translate('+best.dx.toFixed(1)+'px,'+best.dy.toFixed(1)+'px)';
+      it.lab.style.textAlign=(best.al==='l'?'left':best.al==='r'?'right':'center');
+      placed.push({x:it.px+best.dx,y:it.py+best.dy,w:w,h:h});
+    });
+  }
+  var _t=null;
+  function relayout(){ clearTimeout(_t); _t=setTimeout(layoutLabels,60); }
+  window.addEventListener('resize',relayout);
+  window.addEventListener('load',layoutLabels);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layoutLabels);
+  setTimeout(layoutLabels,120);
+
+  // header extras
+  (function(){
+    var h=document.getElementById('h1'); if(!h) return;
+    var t=h.textContent;
+    h.innerHTML=t.replace(/(\d{4})\s*$/, '<em>$1</em>');
+    var n=document.querySelectorAll('.mk').length;
+    var pc=document.getElementById('counts');
+    if(pc) pc.innerHTML='<div><b>'+CITIES.length+'</b><span>座城市</span></div><div><b>'+PHOTOS.length+'</b><span>张照片</span></div>';
+    var fl=document.getElementById('footline');
+    if(fl){ var others=CITIES.filter(function(c){return c!==home;}).map(function(c){return c.en;});
+      fl.textContent=(home?home.en+' → ':'')+others.join(' · '); }
+    var fr=document.getElementById('footright'); if(fr) fr.textContent=document.body.dataset.foot||'';
+  })();
+
+  // chips
+  var chips=document.getElementById('chips');
+  CITIES.forEach(function(c){
+    var n=(byCity[c.name]||[]).length;
+    var el=document.createElement('button'); el.className='chip'; el.dataset.city=c.id;
+    el.innerHTML=c.name+'<small>'+n+'</small>';
+    el.addEventListener('click',function(){ openCity(c.id); });
+    chips.appendChild(el);
+  });
+
+  function highlight(id){
+    CITIES.forEach(function(c){
+      if(c._ray){ c._ray.classList.toggle('on', c.id===id); c._ray.classList.toggle('dim', !!id && c.id!==id); }
+      if(c._mk){ c._mk.classList.toggle('on', c.id===id); }
+    });
+  }
+
+  // drawer
+  var drawer=document.getElementById('drawer'), dName=document.getElementById('d-name'), dEn=document.getElementById('d-en'),
+      dSub=document.getElementById('d-sub'), dGrid=document.getElementById('d-grid');
+  var curCity=null, curList=[];
+  var scrim=document.createElement('div'); scrim.className='scrim'; document.body.appendChild(scrim);
+  scrim.addEventListener('click',closeDrawer);
+
+  function openCity(id){
+    var c=CITIES.filter(function(x){return x.id===id;})[0]; if(!c) return;
+    curCity=c;
+    var list=byCity[c.name]||[];
+    dName.textContent=c.name; dEn.textContent=c.en;
+    var dates=list.map(function(p){return p.date;}).sort();
+    var range=dates[0]===dates[dates.length-1]?dates[0]:dates[0].slice(5).replace('.','/')+' — '+dates[dates.length-1].slice(5).replace('.','/');
+    dSub.innerHTML=(c.visits?'已抵达 <b>'+c.visits+' 次</b> · ':'')+'<b>'+list.length+' 张</b> · '+range;
+    renderGrid(list);
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false');
+    highlight(id);
+    document.querySelectorAll('.chip[data-city]').forEach(function(ch){ ch.classList.toggle('on', ch.dataset.city===id); });
+    scrim.classList.add('show');
+  }
+  function renderGrid(list){
+    curList=list.slice();
+    dGrid.innerHTML='';
+    curList.forEach(function(p,i){
+      var el=document.createElement('div'); el.className='card';
+      el.innerHTML='<img loading="lazy" src="'+p.src+'" alt="'+p.city+' '+p.date+' 照片"><div class="cap">'+p.date+(p.poi?' · '+p.poi:'')+'</div>';
+      el.addEventListener('click',function(){ openLb(i); });
+      dGrid.appendChild(el);
+    });
+    if(!curList.length) dGrid.innerHTML='<div class="empty">这一站还没有照片。</div>';
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
+    highlight(null);
+    document.querySelectorAll('.chip[data-city]').forEach(function(ch){ ch.classList.remove('on'); });
+    scrim.classList.remove('show');
+  }
+  document.getElementById('d-close').addEventListener('click',closeDrawer);
+
+  // lightbox
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap'),
+      lbIdx=document.getElementById('lb-idx'); var li=0;
+  function openLb(i){ li=i; showLb(); lb.classList.add('open'); }
+  function showLb(){
+    var p=curList[li]; if(!p) return;
+    lbImg.src=p.src; lbCap.textContent=p.city+(p.poi?' · '+p.poi:''); lbIdx.textContent=p.date+' · '+(li+1)+'/'+curList.length;
+    if(li+1<curList.length){ var n=new Image(); n.src=curList[li+1].src; }
+  }
+  function step(d){ if(!curList.length) return; li=(li+d+curList.length)%curList.length; showLb(); }
+  document.getElementById('lb-prev').addEventListener('click',function(e){e.stopPropagation();step(-1);});
+  document.getElementById('lb-next').addEventListener('click',function(e){e.stopPropagation();step(1);});
+  document.getElementById('lb-close').addEventListener('click',function(){lb.classList.remove('open');});
+  lb.addEventListener('click',function(e){ if(e.target===lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown',function(e){
+    if(lb.classList.contains('open')){
+      if(e.key==='Escape') lb.classList.remove('open');
+      if(e.key==='ArrowLeft') step(-1);
+      if(e.key==='ArrowRight') step(1);
+    } else if(e.key==='Escape'){ closeDrawer(); }
+  });
+  // swipe in lightbox
+  var tx=null;
+  lb.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',function(e){ if(tx==null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) step(dx<0?1:-1); tx=null; },{passive:true});
+})();
+</script>
+</body>
+</html>
